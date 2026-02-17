@@ -1,0 +1,501 @@
+/* Global and app styles for Parallel Reality Task Manager */
+:root {
+    --bg-900: #07122a;
+    /* global page base */
+    --bg-800: #0b1a36;
+    --surface: rgba(255, 255, 255, 0.03);
+    --muted: #9aa6b2;
+    --accent: #3b82f6;
+    /* overridden via inline CSS per-mode */
+    --accent-weak: rgba(59, 130, 246, 0.12);
+    --success: #22c55e;
+    --danger: #ef4444;
+    --card-radius: 16px;
+    --glass: rgba(255, 255, 255, 0.03);
+    --elevation: 0 8px 40px rgba(2, 6, 23, 0.6);
+    --focus: 0 0 0 6px rgba(59, 130, 246, 0.06);
+    --muted-2: #708090;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body,
+#root {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(900px 360px at 8% 8%, rgba(59, 130, 246, 0.06), transparent), linear-gradient(180deg, #07122a 0%, #07183a 100%);
+    color: #e6eef8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-size: 15px;
+    transition: background 600ms ease, color 300ms ease;
+}
+
+/* top-level app container adapts to reality mode via --accent and data-mode attribute */
+.app-root {
+    min-height: 100vh;
+    transition: background 700ms ease, color 300ms ease;
+    padding-bottom: 36px
+}
+
+.app-root[data-mode] {
+    --accent-weak: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.container {
+    display: flex;
+    gap: 26px;
+    padding: 32px;
+    max-width: 1200px;
+    margin: 18px auto
+}
+
+.left-panel {
+    width: 340px
+}
+
+.board {
+    flex: 1;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.94));
+    color: #0b1220;
+    border-radius: var(--card-radius);
+    padding: 22px;
+    box-shadow: var(--elevation);
+    border: 1px solid rgba(2, 6, 23, 0.04);
+    backdrop-filter: blur(4px)
+}
+
+.pr-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    background: transparent
+}
+
+.brand {
+    display: flex;
+    gap: 14px;
+    align-items: center
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #000, #222);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 6px 30px rgba(2, 6, 23, 0.4);
+    transform: translateZ(0)
+}
+
+.title {
+    font-weight: 800;
+    font-size: 16px;
+    color: #000;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 4px 8px;
+    border-radius: 8px;
+    display: inline-block
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+    align-items: center
+}
+
+.mode-switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: black;
+}
+
+.mode-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: inherit;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 220ms cubic-bezier(.2, .9, .2, 1)
+}
+
+.mode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35)
+}
+
+.mode-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 18%, transparent)
+}
+
+.auto-btn {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 6px 8px;
+    border-radius: 8px
+}
+
+.ops {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.ops button {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: inherit;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease
+}
+
+.ops button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.36)
+}
+
+.mode-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01))
+}
+
+/* Editor */
+.task-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: #ffffff;
+    color: #0b1220;
+    border-radius: 14px;
+    border: 1px solid rgba(2, 6, 23, 0.06);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.04)
+}
+
+.task-editor input[type="text"],
+.task-editor input[type="datetime-local"],
+.task-editor input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: transparent;
+    color: inherit;
+    outline: none;
+    transition: box-shadow .18s ease, border-color .18s ease
+}
+
+.task-editor input:focus {
+    box-shadow: var(--focus);
+    border-color: var(--accent)
+}
+
+.task-editor .row {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.versions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px
+}
+
+.version-card {
+    background: #fbfdff;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(2, 6, 23, 0.04)
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end
+}
+
+.actions .muted {
+    opacity: 0.75
+}
+
+.actions button {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(2, 6, 23, 0.04);
+    background: #f8fafc;
+    color: #0b1220;
+    cursor: pointer
+}
+
+.actions button[type='submit'] {
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #7c3aed));
+    color: #fff;
+    border: none
+}
+
+/* Task list */
+.task-list {
+    list-style: none;
+    margin: 14px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(2, 6, 23, 0.06);
+    transition: transform .22s cubic-bezier(.2, .9, .2, 1), box-shadow .22s ease, border-color .22s ease;
+    color: #0b1220
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(2, 6, 23, 0.5)
+}
+
+.task-item.done {
+    opacity: 0.55;
+    text-decoration: line-through
+}
+
+.task-left {
+    display: flex;
+    gap: 14px;
+    align-items: center
+}
+
+.task-left input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent)
+}
+
+.meta .title {
+    font-weight: 700
+}
+
+.meta .small {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 6px
+}
+
+.pill {
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 4px 8px;
+    border: 1px solid rgba(2, 6, 23, 0.04);
+    font-weight: 700;
+    color: #111827
+}
+
+.task-right button {
+    background: transparent;
+    border: 1px solid rgba(2, 6, 23, 0.04);
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .12s ease
+}
+
+.task-right .danger {
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.12)
+}
+
+/* Snapshot */
+.snapshot-panel {
+    margin-top: 18px;
+    padding: 14px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(2, 6, 23, 0.06);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.03);
+    color: #0b1220
+}
+
+.snapshot-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-radius: 10px
+}
+
+.snapshot-item .tiny {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px
+}
+
+.hint {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.footer {
+    text-align: center;
+    padding: 14px;
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* Mode-specific accents and small animations */
+@keyframes floatY {
+    0% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-4px)
+    }
+
+    100% {
+        transform: translateY(0)
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.0)
+    }
+
+    50% {
+        box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 22%, transparent)
+    }
+
+    100% {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.0)
+    }
+}
+
+@keyframes quake {
+    0% {
+        transform: translateX(0)
+    }
+
+    20% {
+        transform: translateX(-6px)
+    }
+
+    40% {
+        transform: translateX(6px)
+    }
+
+    60% {
+        transform: translateX(-4px)
+    }
+
+    80% {
+        transform: translateX(4px)
+    }
+
+    100% {
+        transform: translateX(0)
+    }
+}
+
+/* Optimistic -> softer, bright, subtle glow */
+.app-root[data-mode="optimistic"] .logo {
+    animation: floatY 4s ease-in-out infinite
+}
+
+.app-root[data-mode="optimistic"] .task-item {
+    border-left: 4px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: 0 12px 40px rgba(34, 197, 94, 0.06)
+}
+
+.app-root[data-mode="optimistic"] .mode-badge {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, white), rgba(255, 255, 255, 0.02));
+    color: color-mix(in srgb, var(--accent) 70%, #fff)
+}
+
+/* Disaster -> noisy, urgent, red accents and shake */
+.app-root[data-mode="disaster"] {
+    filter: contrast(1.02) saturate(1.05)
+}
+
+.app-root[data-mode="disaster"] .task-item {
+    border-left: 4px solid rgba(239, 68, 68, 0.85);
+    animation: quake .8s ease-in-out;
+    box-shadow: 0 18px 60px rgba(239, 68, 68, 0.06)
+}
+
+.app-root[data-mode="disaster"] .pill {
+    background: linear-gradient(90deg, rgba(255, 200, 200, 0.02), rgba(255, 200, 200, 0.01));
+    color: rgba(239, 68, 68, 0.9)
+}
+
+.app-root[data-mode="disaster"] .mode-badge {
+    border-color: rgba(239, 68, 68, 0.2);
+    color: rgba(239, 68, 68, 0.92)
+}
+
+/* Realistic -> neutral, calm */
+.app-root[data-mode="realistic"] .task-item {
+    border-left: 4px solid rgba(59, 130, 246, 0.08)
+}
+
+.app-root[data-mode="realistic"] .mode-badge {
+    color: var(--accent)
+}
+
+/* small responsive tweaks */
+@media (max-width:900px) {
+    .container {
+        flex-direction: column;
+        padding: 16px
+    }
+
+    .left-panel {
+        width: 100%
+    }
+
+    .board {
+        order: 2
+    }
+}
